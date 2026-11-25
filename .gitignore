@@ -1,0 +1,40 @@
+# Private Claude notes (real file lives in the private patch-first-notes repo)
+CLAUDE.md
+CLAUDE.local.md
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Data and regenerable outputs (fetched/built by scripts)
+data/
+models/
+*.parquet
+*.joblib
+*.pkl
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python caches and tooling
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.coverage
+htmlcov/
+.streamlit/secrets.toml
+
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors
+.vscode/
+.idea/
