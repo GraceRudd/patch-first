@@ -37,6 +37,7 @@ Why Patch First is built the way it is. Numbers (limits, windows, split dates, t
 
 ## Decisions
 - **Exploited in the wild = listed in CISA KEV**: the best public label, but it only counts *known* exploitation.
+- **Only CVEs published after KEV launched**: older CVEs were bulk-added at launch, so their "time to exploitation" is meaningless.
 - **Fixed label window after publication**: so recent CVEs aren't counted as "never exploited" just because time hasn't passed.
 - **Split by publication date, not randomly**: mimics real use and stops the future leaking into training.
 - **Features use only what was knowable at publication**: fields that change after exploitation are excluded.
@@ -52,4 +53,6 @@ Why Patch First is built the way it is. Numbers (limits, windows, split dates, t
 - **Allowlist parsing, size limits, escaped output, no uploads, no storage or logging of input**: pasted content is untrusted and potentially sensitive.
 - **Python 3.12, pinned requirements, pathlib everywhere**: identical results on Mac, Windows and Linux.
 - **Data downloaded by script, never committed**: keeps the repo small and licenses respected.
+- **Downloads verified by hash**: NVD files against NVD's published checksums; Trivy against a hash pinned in this repo, after its 2026 release compromise.
+- **CISA Vulnrichment not used**: it adds KEV and exploitation fields to records, which would leak the label.
 - **Public data only**: no proprietary or employer data, ever.

@@ -26,6 +26,8 @@ python scripts/train.py
 streamlit run app/streamlit_app.py
 ```
 
+Optional: `python scripts/get_trivy.py` fetches a hash-verified Trivy scanner to regenerate the sample scan in `samples/`.
+
 ## Test
 
 ```

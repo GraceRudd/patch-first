@@ -10,6 +10,8 @@ env/
 # Data and regenerable outputs (fetched/built by scripts)
 data/
 models/
+tools/
+*.egg-info/
 *.parquet
 *.joblib
 *.pkl

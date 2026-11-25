@@ -1,0 +1,16 @@
+# Python 3.12. Direct dependencies pinned exactly; their sub-dependencies are
+# resolved per OS so the same file installs on Mac, Windows and Linux.
+numpy==2.5.5
+pandas==3.1.1
+pyarrow==26.0.1
+scikit-learn==1.9.1
+matplotlib==3.11.2
+streamlit==1.67.0
+requests==2.34.2
+
+# This project's own code (src/patchfirst), installed in editable mode
+-e .
+
+# Development only
+pytest==9.2.0
+ipykernel==7.4.0
