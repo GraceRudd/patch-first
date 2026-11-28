@@ -138,5 +138,17 @@ def score(environment: Environment, table: Mapping[str, CveScore]) -> Report:
     return Report(findings=findings, unknown=sorted(unknown))
 
 
+PATCH_NOW, PATCH_SOON, ROUTINE = "Patch now", "Patch soon", "Routine"
+
+
+def tier(finding: Finding, cve: CveScore) -> str:
+    """Three plain verdicts for the client view."""
+    if cve.in_kev or "toxic_combination" in finding.rules_fired:
+        return PATCH_NOW
+    if (cve.percentile or 0.0) >= config.LIKELY_PERCENTILE:
+        return PATCH_SOON
+    return ROUTINE
+
+
 def _join(parts: list[str]) -> str:
     return parts[0] if len(parts) == 1 else ", ".join(parts[:-1]) + " and " + parts[-1]

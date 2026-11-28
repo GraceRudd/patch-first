@@ -11,6 +11,7 @@ NVD_FEED_URL = "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-{year}.json.g
 NVD_META_URL = "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-{year}.meta"
 KEV_URL = "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
 EPSS_URL = "https://epss.empiricalsecurity.com/epss_scores-{date}.csv.gz"
+EPSS_CURRENT_URL = "https://epss.empiricalsecurity.com/epss_scores-current.csv.gz"
 
 # Historical EPSS snapshots: candidate split cutoffs (final choice made after exploration).
 EPSS_SNAPSHOT_DATES = (
@@ -84,6 +85,11 @@ TOXIC_MIN_PERCENTILE = 95.0     # "likely exploited" for toxic-combination purpo
 LIKELY_PERCENTILE = 90.0        # wording thresholds for plain-English reasons
 VERY_LIKELY_PERCENTILE = 99.0
 TOP_FEATURES_SHOWN = 3
+
+# --- Web app limits -------------------------------------------------------------
+MAX_INPUT_CHARS = 2_000_000     # pasted text; larger input is rejected, not truncated
+MAX_CVES = 2_000                # unique CVE IDs per request
+FINDINGS_SHOWN = 10             # client view: "patch these first"
 
 # --- HTTP -------------------------------------------------------------------
 USER_AGENT = "patch-first-research/0.1"

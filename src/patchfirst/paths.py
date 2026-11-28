@@ -13,6 +13,10 @@ FIGURES = REPORTS / "figures"
 SAMPLES = ROOT / "samples"
 TOOLS = ROOT / "tools"
 
+APP_DATA = ROOT / "app" / "data"          # committed: what the deployed app reads
+SCORE_TABLE = APP_DATA / "score_table.parquet"
+APP_METADATA = APP_DATA / "metadata.json"
+
 NVD_DIR = RAW / "nvd"
 EPSS_DIR = RAW / "epss"
 KEV_FILE = RAW / "kev" / "known_exploited_vulnerabilities.json"

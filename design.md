@@ -6,8 +6,7 @@ Why Patch First is built the way it is. Numbers (limits, windows, split dates, t
 
 ### App input (exactly one source, plus context)
 - **Sample environment:** a built-in fictional client from `samples/`.
-- **CVE list:** pasted text; only tokens matching the CVE ID pattern are kept; everything else is ignored.
-- **Trivy report:** pasted JSON *text*, parsed as data; only CVE IDs are extracted.
+- **Pasted text** (one box, `app_input.parse_pasted`): if it parses as a Trivy JSON report, CVE IDs are read from its results; otherwise only tokens matching the CVE ID pattern are kept and everything else is ignored.
 - A pasted list or report becomes a one-asset `Environment` whose flags come from the context toggles, so every input goes through the same scoring path.
 - **Context per asset:** `internet_exposed`, `admin_privileges`, `sensitive_data` (booleans).
 - Input over the size or item limits is rejected with a message, not truncated silently.
@@ -38,6 +37,8 @@ Why Patch First is built the way it is. Numbers (limits, windows, split dates, t
 
 `Report.unknown`: CVE IDs not in the score table, listed for manual review, never guessed.
 
+`context.tier(finding, cve)`: the client-view verdict: **Patch now** (already exploited, or a toxic combination), **Patch soon** (model ranks it among the likeliest), or **Routine**.
+
 ## Decisions
 - **Exploited in the wild = listed in CISA KEV**: the best public label, but it only counts *known* exploitation.
 - **Only CVEs published after KEV launched**: older CVEs were bulk-added at launch, so their "time to exploitation" is meaningless.
@@ -61,8 +62,14 @@ Why Patch First is built the way it is. Numbers (limits, windows, split dates, t
 - **Percentiles in plain-English reasons round down**: never overstate risk to a client.
 - **AWS-style terms, fictional environment**: matches job postings; costs nothing; contains no real client data.
 - **Trivy scan of a public outdated image for the demo**: realistic input without touching anyone's systems.
-- **Precomputed score table, no network calls at runtime**: user input never leaves the app.
+- **Precomputed score table, committed with the app, no network calls at runtime**: user input never leaves the app, and the deployed app needs no data pipeline.
 - **Allowlist parsing, size limits, escaped output, no uploads, no storage or logging of input**: pasted content is untrusted and potentially sensitive.
+- **Every dynamic string escaped before Markdown; never `unsafe_allow_html`**: pasted text can't become HTML or a link.
+- **Streamlit hardened in `.streamlit/config.toml`**: no telemetry, no tracebacks shown to visitors, no "magic" auto-rendering.
+- **Hostile-input tests run the real app headless**: security claims are checked on every test run, not just asserted.
+- **Hosted on Streamlit Community Cloud**: free for public apps and deploys straight from this repo; Hugging Face's free tier was in flux.
+- **Three plain verdicts in the client view, numbers in the analyst view**: clients need a decision; analysts need the evidence.
+- **The local dev server binds to localhost only**: nothing on the network can reach a work-in-progress app.
 - **Python 3.12, pinned requirements, pathlib everywhere**: identical results on Mac, Windows and Linux.
 - **Data downloaded by script, never committed**: keeps the repo small and licenses respected.
 - **Downloads verified by hash**: NVD files against NVD's published checksums; Trivy against a hash pinned in this repo, after its 2026 release compromise.
