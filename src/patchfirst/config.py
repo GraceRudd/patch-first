@@ -21,6 +21,70 @@ EPSS_SNAPSHOT_DATES = (
     "2026-01-01",
 )
 
+# Weekly EPSS snapshots across the test period, so each test CVE can be given
+# the first EPSS score published after its CVE publication date.
+EPSS_WEEKLY_START = "2025-01-01"
+EPSS_WEEKLY_END = "2025-12-31"
+EPSS_WEEKLY_STEP_DAYS = 7
+
+
+def epss_snapshot_dates() -> list[str]:
+    """Yearly snapshots plus weekly snapshots over the test period, sorted."""
+    from datetime import date, timedelta
+
+    start, end = date.fromisoformat(EPSS_WEEKLY_START), date.fromisoformat(EPSS_WEEKLY_END)
+    weekly = []
+    d = start
+    while d <= end:
+        weekly.append(d.isoformat())
+        d += timedelta(days=EPSS_WEEKLY_STEP_DAYS)
+    return sorted(set(EPSS_SNAPSHOT_DATES) | set(weekly))
+
+# --- Labels and split ----------------------------------------------------------
+# Exploited = added to KEV within this many days of NVD publication (zero-days,
+# added before publication, count too). 90% of KEV additions happen within a year.
+LABEL_WINDOW_DAYS = 365
+TRAIN_END = "2023-12-31"   # train: published FIRST_CVE_YEAR .. TRAIN_END
+VAL_END = "2024-12-31"     # validation: after TRAIN_END .. VAL_END
+# test: after VAL_END .. (latest KEV date - LABEL_WINDOW_DAYS), so every test CVE
+# has had a full window to be observed.
+
+# Metric sources never used as features: CISA's ADP enrichment is applied
+# preferentially to exploited CVEs, so its presence leaks the label.
+LEAKY_METRIC_SOURCES = frozenset({"134c704f-9b21-4f2e-91b3-4a467353bcc0"})
+NVD_SOURCE = "nvd@nist.gov"
+
+RANDOM_SEED = 42
+
+# --- Features and models ----------------------------------------------------
+TOP_CNAS = 60            # assigners kept as their own category; the rest -> "other"
+TOP_CWES = 40
+TFIDF_MAX_FEATURES = 5000
+TFIDF_MIN_DF = 5
+LR_C_GRID = (0.03, 0.1, 0.3, 1.0)
+HGB_GRID = ({"learning_rate": 0.05, "max_leaf_nodes": 15},
+            {"learning_rate": 0.05, "max_leaf_nodes": 31},
+            {"learning_rate": 0.1, "max_leaf_nodes": 15})
+HGB_MAX_ITER = 400
+OOF_FOLDS = 5
+
+# --- Evaluation ---------------------------------------------------------------
+PATCH_BUDGETS = (0.01, 0.02, 0.05, 0.10)   # share of all CVEs a team can patch
+CVSS_HIGH = 7.0                            # "patch all highs and criticals" policy
+BOOTSTRAP_ROUNDS = 500
+
+# --- Context layer ------------------------------------------------------------
+# Multipliers on exploit likelihood. Rules, not ML: there is no public ground
+# truth for "exploited given this environment".
+INTERNET_EXPOSED_MULT = 3.0     # applies only to network-reachable CVEs (CVSS AV:N)
+ADMIN_PRIVILEGES_MULT = 2.0
+SENSITIVE_DATA_MULT = 2.0
+KEV_BASE_PRIORITY = 1.0         # already exploited in the wild: treat as certain
+TOXIC_MIN_PERCENTILE = 95.0     # "likely exploited" for toxic-combination purposes
+LIKELY_PERCENTILE = 90.0        # wording thresholds for plain-English reasons
+VERY_LIKELY_PERCENTILE = 99.0
+TOP_FEATURES_SHOWN = 3
+
 # --- HTTP -------------------------------------------------------------------
 USER_AGENT = "patch-first-research/0.1"
 HTTP_TIMEOUT_SECONDS = 60
