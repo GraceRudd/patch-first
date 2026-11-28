@@ -23,6 +23,7 @@ pip install -r requirements.txt
 python scripts/download_data.py
 python scripts/build_dataset.py
 python scripts/train.py
+python scripts/score_cves.py
 streamlit run app/streamlit_app.py
 ```
 
@@ -35,6 +36,6 @@ pytest
 python scripts/evaluate.py
 ```
 
-`pytest` checks input validation and the context rules. `evaluate.py` writes metrics and charts to `reports/`.
+`pytest` checks input parsing, the context rules, label boundaries and the leakage rules. `evaluate.py` writes metrics and charts to `reports/`; results are in [reports/findings.md](reports/findings.md).
 
 Don't paste real scan results into the app: they show what's vulnerable.

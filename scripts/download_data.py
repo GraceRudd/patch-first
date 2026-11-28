@@ -104,7 +104,7 @@ def main() -> int:
 
         fetch(session, manifest, "kev", config.KEV_URL, paths.KEV_FILE, args.force)
 
-        for date in config.EPSS_SNAPSHOT_DATES:
+        for date in config.epss_snapshot_dates():
             fetch(session, manifest, f"epss-{date}", config.EPSS_URL.format(date=date),
                   paths.EPSS_DIR / f"epss_scores-{date}.csv.gz", args.force)
 
