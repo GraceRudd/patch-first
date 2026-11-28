@@ -1,0 +1,24 @@
+[browser]
+# No usage telemetry from visitors' sessions.
+gatherUsageStats = false
+
+[client]
+# Visitors see a generic error, never a traceback with internal paths.
+showErrorDetails = "none"
+toolbarMode = "viewer"
+
+[runner]
+# Bare expressions are never auto-rendered: only explicit, escaped output.
+magicEnabled = false
+
+[server]
+enableXsrfProtection = true
+enableCORS = true
+# No file uploads anywhere in the app; keep the upload ceiling minimal anyway.
+maxUploadSize = 1
+
+[logger]
+level = "warning"
+
+[theme]
+base = "light"

@@ -78,7 +78,8 @@ def style(ax, title, xlabel, ylabel):
 def main() -> int:
     rng = np.random.default_rng(config.RANDOM_SEED)
     df = pd.read_parquet(paths.PROCESSED / "test_predictions.parquet")
-    snaps = {p.name[len("epss_scores-"):-len(".csv.gz")]: p for p in sorted(paths.EPSS_DIR.glob("epss_scores-*.csv.gz"))}
+    snaps = {p.name[len("epss_scores-"):-len(".csv.gz")]: p
+             for p in sorted(paths.EPSS_DIR.glob("epss_scores-*.csv.gz")) if "current" not in p.name}
     df["epss"] = epss.first_score_after_publication(df, snaps)
     df["cvss"] = df["cvss_score"]
     y = df["exploited"].to_numpy()

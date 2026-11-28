@@ -108,6 +108,9 @@ def main() -> int:
             fetch(session, manifest, f"epss-{date}", config.EPSS_URL.format(date=date),
                   paths.EPSS_DIR / f"epss_scores-{date}.csv.gz", args.force)
 
+        fetch(session, manifest, "epss-current", config.EPSS_CURRENT_URL,
+              paths.EPSS_DIR / "epss_scores-current.csv.gz", args.force)
+
         for year in config.NVD_YEARS:
             dest = paths.NVD_DIR / f"nvdcve-2.0-{year}.json.gz"
             if dest.exists() and not args.force:

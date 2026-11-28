@@ -8,13 +8,15 @@ venv/
 env/
 
 # Data and regenerable outputs (fetched/built by scripts)
-data/
-models/
-tools/
+/data/
+/models/
+/tools/
 *.egg-info/
 *.parquet
 *.joblib
 *.pkl
+# ...except the app's committed score table
+!app/data/score_table.parquet
 
 # Secrets
 .env
@@ -36,6 +38,9 @@ htmlcov/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Local Claude Code / preview config
+.claude/
 
 # Editors
 .vscode/
