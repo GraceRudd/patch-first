@@ -151,6 +151,7 @@ def main() -> None:
         "This product uses data from the NVD but is not endorsed or certified by the NVD. "
         "EPSS scores from FIRST (first.org/epss). Known-exploited data: CISA KEV catalog (CC0). "
         "A portfolio project, not a substitute for professional advice. "
+        "[Client brief](https://github.com/GraceRudd/patch-first/blob/main/docs/client_brief.md) · "
         "[Source code and method](https://github.com/GraceRudd/patch-first)")
 
 

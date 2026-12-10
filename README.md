@@ -1,6 +1,6 @@
 # Patch First
 
-**Live app:** _link added after deployment_ · **Results:** [reports/findings.md](reports/findings.md) · **Why it's built this way:** [design.md](design.md)
+**Live app:** [patch-first.streamlit.app](https://patch-first.streamlit.app/) · **Results:** [reports/findings.md](reports/findings.md) · **Why it's built this way:** [design.md](design.md)
 
 A scanner finds hundreds of vulnerabilities; a small team can patch a few. **Patch First** ranks them by
 (1) an explainable ML model of how likely each CVE is to be exploited in the wild, and
